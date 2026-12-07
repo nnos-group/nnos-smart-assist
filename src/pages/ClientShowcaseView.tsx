@@ -228,7 +228,7 @@ const ClientShowcaseView = () => {
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  Original de Fábrica
+                  Veículo Original de Fábrica
                 </button>
                 <div
                   onClick={() => setShowAfter(!showAfter)}

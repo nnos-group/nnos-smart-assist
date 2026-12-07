@@ -72,7 +72,7 @@ describe("ClientShowcaseView", () => {
     expect(screen.getByText(/Garantia Total do Veículo Preservada/i)).toBeInTheDocument();
 
     // Botões de alternância sem poluição no frame de vídeo
-    const btnOriginal = screen.getByRole("button", { name: "Original de Fábrica" });
+    const btnOriginal = screen.getByRole("button", { name: "Veículo Original de Fábrica" });
     fireEvent.click(btnOriginal);
     expect(btnOriginal).toHaveClass("font-bold");
 
