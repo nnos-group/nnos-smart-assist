@@ -1,0 +1,30 @@
+<svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="28" fill="#0B2D6B"/>
+  <g transform="translate(12, 22) scale(0.78)">
+    <!-- Perna esquerda inclinada (I) -->
+    <path
+      d="M27 10C28.2 6.8 31.2 5 34.6 5H50.5C52.5 5 53.9 7 53.1 8.9L30.2 68.5C24.5 74.2 17.5 81.2 10.5 89.2C9.2 90.7 6.8 89.4 7.4 87.5L27 10Z"
+      fill="#FFFFFF"
+    />
+    <!-- Corpo superior do A -->
+    <path
+      d="M57.5 11.5C60.2 6.9 65.2 4.5 70.5 4.5H77.5C81.8 4.5 85.7 6.9 87.6 10.8L108.6 52.8C101.8 49.8 94.2 47.9 86.2 47.4L73.2 22.8L58.8 50.4C52.2 52.8 45.6 56.2 39.2 60.6L57.5 11.5Z"
+      fill="#FFFFFF"
+    />
+    <!-- Triângulo interno inferior do A -->
+    <path
+      d="M72.4 64.2L84.8 88.5H50.5C55.5 78.2 63.2 70.2 72.4 64.2Z"
+      fill="#FFFFFF"
+    />
+    <!-- Arco dinâmico laranja principal -->
+    <path
+      d="M6.5 96.5C25.5 72.5 57.5 52.2 91.5 54.5C95.2 54.8 98.6 55.4 101.8 56.3L116.5 88.5H105.8L93.5 64.8C65.5 60.8 35.8 74.8 9.2 98.2C7.8 99.4 5.4 98.0 6.5 96.5Z"
+      fill="#FF7A00"
+    />
+    <!-- Faixa paralela direita do arco laranja -->
+    <path
+      d="M107.2 58.1C110.8 59.4 114.2 61.1 117.3 63.1L128.5 88.5H120.2L107.2 58.1Z"
+      fill="#FF7A00"
+    />
+  </g>
+</svg>
