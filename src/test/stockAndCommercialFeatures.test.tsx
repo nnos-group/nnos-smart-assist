@@ -68,6 +68,8 @@ describe("Novas Funcionalidades: Análise de Estoque, Fechamento e Simulador de 
     expect(screen.getByText(/Obsoleto \(>1 ano\)/i)).toBeInTheDocument();
     expect(screen.getByText(/10% a 20% OFF/i)).toBeInTheDocument();
     expect(screen.getByText(/25% a 35% OFF/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gatilho de Giro:/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/⚡ DORMENTE •/i).length).toBeGreaterThan(0);
 
     // Botão de Recolher fecha novamente
     const collapseDetailsBtn = screen.getByRole("button", { name: /recolher informações/i });

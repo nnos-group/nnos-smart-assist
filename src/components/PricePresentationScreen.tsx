@@ -79,10 +79,10 @@ export const PricePresentationScreen: React.FC = () => {
     let obsoleteCount = 0;
 
     selectedAccessories.forEach((item) => {
-      const days = item.stockAgeDays || 0;
-      if (days > 365) {
+      const days = item.stockDays || 0;
+      if (item.stockStatus === "obsolete" || days > 365) {
         obsoleteCount++;
-      } else if (days > 180) {
+      } else if (item.stockStatus === "dormant" || days > 180) {
         dormantCount++;
       } else {
         availableCount++;
@@ -256,7 +256,9 @@ export const PricePresentationScreen: React.FC = () => {
               {selectedAccessories.map((item) => {
                 const discounted = getItemDiscountedPrice(item);
                 const hasDiscount = item.discountPercent > 0;
-                const days = item.stockAgeDays || 0;
+                const days = item.stockDays || 0;
+                const isObsolete = item.stockStatus === "obsolete" || days > 365;
+                const isDormant = !isObsolete && (item.stockStatus === "dormant" || days > 180);
 
                 return (
                   <div
@@ -278,11 +280,11 @@ export const PricePresentationScreen: React.FC = () => {
                         </div>
                         <div className="flex items-center gap-2 mt-0.5">
                           <span className="text-[11px] text-slate-500 truncate">{item.description}</span>
-                          {days > 365 ? (
+                          {isObsolete ? (
                             <span className="shrink-0 text-[10px] font-black bg-rose-100 text-rose-800 px-2 py-0.5 rounded border border-rose-200">
                               🔥 OBSOLETO • {days}D (-{item.discountPercent}%)
                             </span>
-                          ) : days > 180 ? (
+                          ) : isDormant ? (
                             <span className="shrink-0 text-[10px] font-black bg-amber-100 text-amber-900 px-2 py-0.5 rounded border border-amber-200">
                               ⚡ DORMENTE • {days}D (-{item.discountPercent}%)
                             </span>
@@ -305,7 +307,11 @@ export const PricePresentationScreen: React.FC = () => {
                             <span className="text-xs font-black text-slate-900">
                               R$ {discounted.toLocaleString("pt-BR")}
                             </span>
-                            <span className="text-[10px] font-bold text-amber-600 block">
+                            <span
+                              className={`text-[10px] font-bold block ${
+                                isObsolete ? "text-rose-600" : "text-amber-600"
+                              }`}
+                            >
                               ({item.discountPercent}% off estoque)
                             </span>
                           </div>
