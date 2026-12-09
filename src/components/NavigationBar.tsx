@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, LogOut, Check, Flame, BarChart3, Monitor, Tablet, Smartphone, ShieldCheck, Users, History, ChevronDown } from "lucide-react";
-import accessoriesBadge from "@/assets/accessories-badge.jpg";
+import { BrandLogo } from "@/components/BrandLogo";
 import { getReheatedLeads } from "@/lib/leadsRepository";
 import { UserSession } from "@/types/salesJourney";
 
@@ -88,18 +88,7 @@ const NavigationBar = ({
               </button>
             )}
 
-            <div className="relative h-10 w-auto aspect-[2055/1279] flex items-center justify-center shrink-0">
-              <img
-                src={accessoriesBadge}
-                alt="Logomarca Oficial Jeep & RAM"
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="shrink-0 flex items-center gap-2">
-              <span className="text-lg lg:text-xl font-bold tracking-tight text-slate-900 font-display whitespace-nowrap">
-                Smart-Sell
-              </span>
-            </div>
+            <BrandLogo variant="header" showTagline={true} />
           </div>
 
           {onDeviceChange && (

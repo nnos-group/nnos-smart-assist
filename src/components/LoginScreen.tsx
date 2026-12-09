@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { ArrowRight, Eye, EyeOff, Building2, Mail, Lock, Check, MapPin, X, ChevronRight, AlertCircle, ShieldCheck } from "lucide-react";
 
-import accessoriesBadge from "@/assets/accessories-badge.jpg";
+import { BrandLogo } from "@/components/BrandLogo";
 
 import { supabase } from "@/integrations/supabase/client";
 import { UserRole, UserSession } from "@/types/salesJourney";
@@ -195,24 +195,8 @@ const LoginScreen = ({ onLogin, onSessionReady }: LoginScreenProps) => {
       {/* BEGIN: MainContainer */}
       <main className="w-full max-w-lg mx-auto flex flex-col items-center my-auto z-10">
         {/* BEGIN: BrandHeader */}
-        <div className="flex flex-col items-center text-center mb-6 relative">
-          {/* Authentic Accessories Badge (Jeep & RAM) */}
-          <div className="relative group">
-            <div className="relative h-20 sm:h-24 w-auto aspect-[2055/1279] flex items-center justify-center mb-3">
-              <img
-                src={accessoriesBadge}
-                alt="Logomarca Oficial Jeep & RAM"
-                className="w-full h-full object-contain"
-              />
-            </div>
-          </div>
-
-          {/* Main Title */}
-          <div className="mt-1 flex items-center justify-center">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-display">
-              Smart<span className="text-[#0077E6] font-extrabold">-Sell</span>
-            </h1>
-          </div>
+        <div className="flex flex-col items-center text-center mb-7 relative">
+          <BrandLogo variant="hero" className="mb-2.5" />
 
           {/* Subtitle */}
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1 max-w-md tracking-normal">

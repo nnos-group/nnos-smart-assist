@@ -5,7 +5,7 @@ import {
   Sparkles, CheckCircle, Tag, Zap, Car, Award, ChevronRight, Phone
 } from "lucide-react";
 import ramRampageImage from "@/assets/ram-rampage-rebel.jpg";
-import accessoriesBadge from "@/assets/accessories-badge.jpg";
+import { BrandLogo } from "@/components/BrandLogo";
 import { getAccessoriesForVehicle, getPackageName, getAccessoryPartNumber, DEMO_PART_NUMBER_TOOLTIP } from "@/types/accessories";
 
 const ClientShowcaseView = () => {
@@ -108,20 +108,15 @@ const ClientShowcaseView = () => {
       {/* BEGIN: PublicHeader */}
       <header className="bg-white/95 text-slate-900 border-b border-slate-200/80 shadow-xs backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="relative h-11 w-auto aspect-[2055/1279] flex items-center justify-center shrink-0">
-              <img
-                src={accessoriesBadge}
-                alt="Logomarca Oficial Jeep & RAM"
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div>
-              <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 block leading-tight font-display">
+          <div className="flex items-center space-x-3.5">
+            <BrandLogo variant="header" showTagline={true} />
+            <div className="h-6 w-[1px] bg-slate-200 hidden sm:block" />
+            <div className="hidden sm:block">
+              <span className="text-xs font-bold tracking-tight text-slate-700 block leading-tight">
                 Concessionária Autorizada
               </span>
-              <span className="text-[10px] text-sky-600 font-bold uppercase tracking-wider">
-                Acessórios Originais Mopar
+              <span className="text-[10px] text-[#FF7A00] font-bold uppercase tracking-wider">
+                Acessórios Originais
               </span>
             </div>
           </div>
