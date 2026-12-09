@@ -184,5 +184,17 @@ describe("Novas Funcionalidades: Análise de Estoque, Fechamento e Simulador de 
     expect(screen.getByText(/Encomenda CD/i)).toBeInTheDocument();
     // Card deve ter a classe de opacidade
     expect(container.firstChild).toHaveClass("opacity-60");
+
+    // Deve exibir o botão Solicitar Compra e abrir o pop-up com o aviso de preço de referência
+    const purchaseBtn = screen.getByRole("button", { name: /Solicitar Compra/i });
+    expect(purchaseBtn).toBeInTheDocument();
+    fireEvent.click(purchaseBtn);
+
+    expect(
+      screen.getByText(/preço de referência exibido é da última venda, podendo sofrer alterações quando a peça for cadastrada no estoque/i)
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Confirmar Solicitação/i }));
+    expect(screen.getByRole("button", { name: /Compra Solicitada/i })).toBeInTheDocument();
   });
 });

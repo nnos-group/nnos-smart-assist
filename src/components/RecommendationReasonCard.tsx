@@ -1,7 +1,9 @@
-import React from "react";
-import { ShieldCheck, Sparkles, Check, AlertTriangle, Layers, Info, MapPin, Wrench } from "lucide-react";
+import React, { useState } from "react";
+import { createPortal } from "react-dom";
+import { ShieldCheck, Sparkles, Check, AlertTriangle, Layers, Info, MapPin, Wrench, ShoppingBag, X } from "lucide-react";
 import { AccessoryRecommendation, RecommendationTier } from "@/types/salesJourney";
 import { getAccessoryPartNumber, DEMO_PART_NUMBER_TOOLTIP } from "@/types/accessories";
+import { toast } from "sonner";
 
 interface RecommendationReasonCardProps {
   recommendation: AccessoryRecommendation;
@@ -42,6 +44,8 @@ export const RecommendationReasonCard: React.FC<RecommendationReasonCardProps> =
     },
   }[tier];
 
+  const [showPurchaseModal, setShowPurchaseModal] = useState(false);
+  const [purchaseRequested, setPurchaseRequested] = useState(false);
   const isOutOfStock = accessory.inStock === false || accessory.stockQuantity === 0;
 
   return (
@@ -135,19 +139,36 @@ export const RecommendationReasonCard: React.FC<RecommendationReasonCardProps> =
       </div>
 
       {/* AÇÕES DO CONSULTOR */}
-      <div className="flex items-center justify-between pt-3 border-t border-slate-100 gap-2">
-        <button
-          type="button"
-          onClick={onToggle}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-            isSelected
-              ? "bg-slate-900 hover:bg-slate-800 text-white shadow-sm"
-              : "bg-white border border-slate-200 hover:bg-slate-50 text-slate-700"
-          }`}
-        >
-          {isSelected ? <Check className="w-3.5 h-3.5 stroke-[2.5] text-sky-400" /> : null}
-          <span>{isSelected ? "Incluído na Proposta" : "Desmarcado"}</span>
-        </button>
+      <div className="flex items-center justify-between pt-3 border-t border-slate-100 gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={onToggle}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              isSelected
+                ? "bg-slate-900 hover:bg-slate-800 text-white shadow-sm"
+                : "bg-white border border-slate-200 hover:bg-slate-50 text-slate-700"
+            }`}
+          >
+            {isSelected ? <Check className="w-3.5 h-3.5 stroke-[2.5] text-sky-400" /> : null}
+            <span>{isSelected ? "Incluído na Proposta" : "Desmarcado"}</span>
+          </button>
+
+          {isOutOfStock && (
+            <button
+              type="button"
+              onClick={() => setShowPurchaseModal(true)}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                purchaseRequested
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
+                  : "bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100"
+              }`}
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>{purchaseRequested ? "Compra Solicitada" : "Solicitar Compra"}</span>
+            </button>
+          )}
+        </div>
 
         {isSelected && (
           <button
@@ -159,6 +180,82 @@ export const RecommendationReasonCard: React.FC<RecommendationReasonCardProps> =
           </button>
         )}
       </div>
+
+      {/* POP-UP DE SOLICITAÇÃO DE COMPRA PARA ITEM SEM ESTOQUE */}
+      {showPurchaseModal &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Solicitar Compra de Peça"
+          >
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+              <div className="px-5 py-4 border-b border-slate-100 bg-amber-50/70 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                    <ShoppingBag className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">Solicitar Compra de Peça</h3>
+                    <p className="text-[11px] text-slate-500">Item sem estoque local imediato</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowPurchaseModal(false)}
+                  aria-label="Fechar aviso de solicitação de compra"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-5 space-y-4">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div className="text-xs font-bold text-slate-900">{accessory.name}</div>
+                  <div className="text-[11px] font-mono text-slate-500">
+                    Part Number: {getAccessoryPartNumber(accessory)}
+                  </div>
+                  <div className="text-xs font-semibold text-slate-700 pt-1">
+                    Preço de referência (última venda):{" "}
+                    <strong className="text-slate-900">R$ {accessory.price.toLocaleString("pt-BR")}</strong>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-900 leading-relaxed">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <p>
+                    O preço de referência exibido é da última venda, podendo sofrer alterações quando a peça for cadastrada no estoque.
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowPurchaseModal(false)}
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPurchaseRequested(true);
+                      setShowPurchaseModal(false);
+                      toast.success(`Solicitação de compra registrada para ${accessory.name}.`);
+                    }}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 transition cursor-pointer shadow-xs"
+                  >
+                    Confirmar Solicitação
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
