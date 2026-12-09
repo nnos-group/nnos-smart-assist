@@ -11,6 +11,8 @@ interface RecommendationReasonCardProps {
   onToggle: () => void;
   onRemoveRequest: () => void;
   onChangeTier: (tier: RecommendationTier) => void;
+  isPurchaseRequested?: boolean;
+  onRequestPurchase?: () => void;
 }
 
 export const RecommendationReasonCard: React.FC<RecommendationReasonCardProps> = ({
@@ -19,6 +21,8 @@ export const RecommendationReasonCard: React.FC<RecommendationReasonCardProps> =
   onToggle,
   onRemoveRequest,
   onChangeTier,
+  isPurchaseRequested = false,
+  onRequestPurchase,
 }) => {
   const { accessory, tier, matchScore, reason, relatedAnswers, problemSolved, benefitDelivered, regionalInfluence } =
     recommendation;
@@ -45,7 +49,8 @@ export const RecommendationReasonCard: React.FC<RecommendationReasonCardProps> =
   }[tier];
 
   const [showPurchaseModal, setShowPurchaseModal] = useState(false);
-  const [purchaseRequested, setPurchaseRequested] = useState(false);
+  const [localPurchaseRequested, setLocalPurchaseRequested] = useState(false);
+  const purchaseRequested = isPurchaseRequested || localPurchaseRequested;
   const isOutOfStock = accessory.inStock === false || accessory.stockQuantity === 0;
 
   return (
@@ -242,7 +247,8 @@ export const RecommendationReasonCard: React.FC<RecommendationReasonCardProps> =
                   <button
                     type="button"
                     onClick={() => {
-                      setPurchaseRequested(true);
+                      setLocalPurchaseRequested(true);
+                      onRequestPurchase?.();
                       setShowPurchaseModal(false);
                       toast.success(`Solicitação de compra registrada para ${accessory.name}.`);
                     }}

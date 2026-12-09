@@ -13,6 +13,7 @@ export const RecommendationReviewScreen: React.FC = () => {
     state,
     availableAccessories,
     toggleAccessory,
+    requestAccessoryPurchase,
     removeAccessory,
     addAccessory,
     changeAccessoryTier,
@@ -169,6 +170,8 @@ export const RecommendationReviewScreen: React.FC = () => {
               onToggle={() => toggleAccessory(rec.accessoryId)}
               onRemoveRequest={() => handleInitiateRemove(rec)}
               onChangeTier={(tier) => changeAccessoryTier(rec.accessoryId, tier)}
+              isPurchaseRequested={(state.purchaseRequestedIds || []).includes(rec.accessoryId)}
+              onRequestPurchase={() => requestAccessoryPurchase(rec.accessoryId)}
             />
           ))}
           {essentialItems.length === 0 && (
@@ -198,6 +201,8 @@ export const RecommendationReviewScreen: React.FC = () => {
               onToggle={() => toggleAccessory(rec.accessoryId)}
               onRemoveRequest={() => handleInitiateRemove(rec)}
               onChangeTier={(tier) => changeAccessoryTier(rec.accessoryId, tier)}
+              isPurchaseRequested={(state.purchaseRequestedIds || []).includes(rec.accessoryId)}
+              onRequestPurchase={() => requestAccessoryPurchase(rec.accessoryId)}
             />
           ))}
           {recommendedItems.length === 0 && (
@@ -252,6 +257,8 @@ export const RecommendationReviewScreen: React.FC = () => {
               onToggle={() => toggleAccessory(rec.accessoryId)}
               onRemoveRequest={() => handleInitiateRemove(rec)}
               onChangeTier={(tier) => changeAccessoryTier(rec.accessoryId, tier)}
+              isPurchaseRequested={(state.purchaseRequestedIds || []).includes(rec.accessoryId)}
+              onRequestPurchase={() => requestAccessoryPurchase(rec.accessoryId)}
             />
           ))}
           {complementaryItems.length === 0 && (

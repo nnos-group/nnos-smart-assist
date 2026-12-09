@@ -251,6 +251,7 @@ export interface SalesJourneyState {
   vehiclePurchaseContext?: VehiclePurchaseContext;
   recommendations: AccessoryRecommendation[];
   selectedAccessoryIds: string[];
+  purchaseRequestedIds?: string[];
   visualizationState: VisualizationState;
   explanationStatus: AccessoryExplanationStatus[];
   quote: QuoteState;

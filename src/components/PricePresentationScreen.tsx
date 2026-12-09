@@ -77,10 +77,14 @@ export const PricePresentationScreen: React.FC = () => {
     let availableCount = 0;
     let dormantCount = 0;
     let obsoleteCount = 0;
+    let onOrderCount = 0;
 
     selectedAccessories.forEach((item) => {
+      const isOutOfStock = item.inStock === false || item.stockQuantity === 0;
       const days = item.stockDays || 0;
-      if (item.stockStatus === "obsolete" || days > 365) {
+      if (isOutOfStock) {
+        onOrderCount++;
+      } else if (item.stockStatus === "obsolete" || days > 365) {
         obsoleteCount++;
       } else if (item.stockStatus === "dormant" || days > 180) {
         dormantCount++;
@@ -93,6 +97,7 @@ export const PricePresentationScreen: React.FC = () => {
       availableCount,
       dormantCount,
       obsoleteCount,
+      onOrderCount,
       totalCount: selectedAccessories.length,
     };
   }, [selectedAccessories]);
@@ -257,6 +262,8 @@ export const PricePresentationScreen: React.FC = () => {
                 const discounted = getItemDiscountedPrice(item);
                 const hasDiscount = item.discountPercent > 0;
                 const days = item.stockDays || 0;
+                const isOutOfStock = item.inStock === false || item.stockQuantity === 0;
+                const isPurchaseRequested = (state.purchaseRequestedIds || []).includes(item.id);
                 const isObsolete = item.stockStatus === "obsolete" || days > 365;
                 const isDormant = !isObsolete && (item.stockStatus === "dormant" || days > 180);
 
@@ -278,9 +285,18 @@ export const PricePresentationScreen: React.FC = () => {
                             <span className="text-[9px] text-amber-700 bg-amber-50 border border-amber-200 px-1 rounded font-sans font-bold">DEMO</span>
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 mt-0.5">
+                        <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                           <span className="text-[11px] text-slate-500 truncate">{item.description}</span>
-                          {isObsolete ? (
+                          {isOutOfStock ? (
+                            <span
+                              className="shrink-0 text-[10px] font-bold bg-sky-100 text-sky-900 px-2 py-0.5 rounded border border-sky-200"
+                              title="Peça reservada junto ao Centro de Distribuição com chegada garantida a tempo do atendimento"
+                            >
+                              {isPurchaseRequested
+                                ? "🚚 EM TRÂNSITO • CHEGADA GARANTIDA P/ ENTREGA (2-5D)"
+                                : "🚚 CHEGADA PROGRAMADA CD • 2 A 5 DIAS"}
+                            </span>
+                          ) : isObsolete ? (
                             <span className="shrink-0 text-[10px] font-black bg-rose-100 text-rose-800 px-2 py-0.5 rounded border border-rose-200">
                               🔥 OBSOLETO • {days}D (-{item.discountPercent}%)
                             </span>
@@ -401,7 +417,12 @@ export const PricePresentationScreen: React.FC = () => {
                       <span className="text-slate-300">
                         {stockAnalysis.dormantCount + stockAnalysis.obsoleteCount > 0
                           ? `Gatilho de Giro: ${stockAnalysis.dormantCount + stockAnalysis.obsoleteCount} item(ns) contam com abatimento de liquidação de estoque homologado.`
-                          : "Todos os itens selecionados possuem giro ativo na concessionária."}
+                          : "Todos os itens locais selecionados possuem giro ativo na concessionária."}
+                        {stockAnalysis.onOrderCount > 0 && (
+                          <span className="text-sky-300 font-semibold ml-1.5">
+                            • {stockAnalysis.onOrderCount} item(ns) com chegada programada via CD.
+                          </span>
+                        )}
                       </span>
                     </div>
                     {quote.stockDiscountAmount > 0 && (

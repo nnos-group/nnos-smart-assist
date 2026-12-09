@@ -111,6 +111,7 @@ interface SalesJourneyContextType {
   updateClientData: (data: Partial<ClientData>) => void;
   updateDiscoveryProfile: (profile: Partial<DiscoveryProfile>) => void;
   toggleAccessory: (id: string) => void;
+  requestAccessoryPurchase: (id: string) => void;
   addAccessory: (id: string, targetTier?: RecommendationTier) => void;
   removeAccessory: (id: string, reason?: string) => void;
   changeAccessoryTier: (id: string, tier: RecommendationTier) => void;
@@ -161,6 +162,7 @@ function getInitialState(): SalesJourneyState {
     vehiclePurchaseContext: DEFAULT_VEHICLE_PURCHASE_CONTEXT,
     recommendations: initialRecommendations,
     selectedAccessoryIds: initialSelectedIds,
+    purchaseRequestedIds: [],
     visualizationState: {
       showAfter: true,
       compareMode: false,
@@ -330,6 +332,18 @@ export const SalesJourneyProvider: React.FC<{ children: React.ReactNode }> = ({ 
     },
     [availableAccessories]
   );
+
+  const requestAccessoryPurchase = useCallback((id: string) => {
+    setState((prev) => {
+      const current = prev.purchaseRequestedIds || [];
+      if (current.includes(id)) return prev;
+      return {
+        ...prev,
+        purchaseRequestedIds: [...current, id],
+        updatedAt: new Date().toISOString(),
+      };
+    });
+  }, []);
 
   const toggleAccessory = useCallback(
     (id: string) => {
@@ -607,6 +621,7 @@ export const SalesJourneyProvider: React.FC<{ children: React.ReactNode }> = ({ 
       discoveryProfile: DEFAULT_DISCOVERY_PROFILE,
       recommendations: initialRecs,
       selectedAccessoryIds: initialSelected,
+      purchaseRequestedIds: [],
       visualizationState: {
         showAfter: true,
         compareMode: false,
@@ -763,6 +778,7 @@ export const SalesJourneyProvider: React.FC<{ children: React.ReactNode }> = ({ 
         updateClientData,
         updateDiscoveryProfile,
         toggleAccessory,
+        requestAccessoryPurchase,
         addAccessory,
         removeAccessory,
         changeAccessoryTier,
