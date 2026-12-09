@@ -12,17 +12,14 @@ interface BrandLogoProps {
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = "header",
-  showTagline = true,
   className = "",
 }) => {
   const isHero = variant === "hero";
 
   return (
     <div
-      className={`inline-flex items-center select-none bg-transparent ${
-        isHero ? "gap-3.5 sm:gap-4" : "gap-2.5"
-      } ${className}`}
-      aria-label="I.Acessórios — mais valor em cada venda"
+      className={`inline-flex items-center justify-center select-none bg-transparent ${className}`}
+      aria-label="I.Acessórios"
     >
       {/* Monograma vetorial IA com fundo 100% transparente */}
       <svg
@@ -31,8 +28,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         xmlns="http://www.w3.org/2000/svg"
         className={
           isHero
-            ? "h-16 sm:h-20 w-auto shrink-0 drop-shadow-[0_2px_6px_rgba(11,45,107,0.14)]"
-            : "h-9 sm:h-10 w-auto shrink-0"
+            ? "h-24 sm:h-28 w-auto shrink-0 drop-shadow-[0_3px_10px_rgba(11,45,107,0.16)]"
+            : "h-10 sm:h-11 w-auto shrink-0"
         }
         role="img"
         aria-hidden="true"
@@ -67,26 +64,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           fill="#FF7A00"
         />
       </svg>
-
-      {/* Wordmark + Tagline */}
-      <div className="flex flex-col text-left leading-none">
-        <span
-          className={`font-extrabold tracking-tight text-[#0B2D6B] font-display ${
-            isHero ? "text-3xl sm:text-4xl" : "text-lg sm:text-xl"
-          }`}
-        >
-          I.Acessórios
-        </span>
-        {showTagline && (
-          <span
-            className={`font-semibold text-[#FF7A00] tracking-normal ${
-              isHero ? "text-sm sm:text-base mt-1" : "text-[10px] sm:text-[11px] mt-0.5"
-            }`}
-          >
-            mais valor em cada venda
-          </span>
-        )}
-      </div>
     </div>
   );
 };
